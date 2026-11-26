@@ -1,0 +1,15 @@
+# Key-pair auth (no password). SNOWFLAKE_PRIVATE_KEY must hold the PEM text of the key;
+# see zomato/README.md for how to set it locally. Airflow sets it automatically.
+zomato:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      private_key: "{{ env_var('SNOWFLAKE_PRIVATE_KEY') }}"
+      role: DBT_ROLE
+      warehouse: ZOMATO_WH
+      database: ZOMATO
+      schema: STAGING
+      threads: 8

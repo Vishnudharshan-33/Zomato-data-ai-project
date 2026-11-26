@@ -1,0 +1,27 @@
+[project]
+name = "zomatoai-project"
+version = "0.1.0"
+description = "End-to-end Zomato data platform: S3 -> Snowflake -> dbt -> Airflow, with LLM review enrichment, RAG chat and text-to-SQL."
+readme = "README.md"
+authors = [
+    { name = "Vishnudharshan-33", email = "kvishnudharshan@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "cohere>=7.3.2",
+    "dbt-snowflake>=1.12.5",
+    "groq>=1.7.0",
+    "numpy>=2.5.5",
+    "pandas>=3.1.1",
+    "python-dotenv>=1.0.0",
+    "requests>=2.34.2",
+    "snowflake-connector-python[pandas]>=3.12.0",
+    "streamlit>=1.67.0",
+]
+
+[project.scripts]
+zomatoai-project = "zomatoai_project:main"
+
+[build-system]
+requires = ["uv_build>=0.12.11,<0.13.0"]
+build-backend = "uv_build"
